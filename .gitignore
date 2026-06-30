@@ -1,0 +1,21 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+
+## Visual Studio
+.vs/
+*.sln.docstates
+
+## Config (hassas bilgiler)
+appsettings.json
+
+## IDE
+.idea/
+*.swp
+*~
