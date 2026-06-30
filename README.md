@@ -1,26 +1,26 @@
-# TCDD Tren Bileti Botu
+# TCDD Train Ticket Bot
 
-TCDD e-Bilet üzerinde seçilen rota ve tarih için boş ekonomi koltuğu takibi yapan .NET 8 konsol uygulaması. Uygulama, Playwright ile e-Bilet sitesini açar, kullanıcının yaptığı sefer aramasındaki gerekli istek bilgilerini yakalar ve belirlenen aralıklarla koltuk durumunu kontrol eder. Boş koltuk bulunduğunda isteğe bağlı olarak Telegram bildirimi gönderebilir.
+A .NET 8 console application that monitors empty economy-class seats for selected routes and dates on the TCDD e-ticket platform. The app opens the e-ticket website with Playwright, captures the required request data from the user's search, checks seat availability at regular intervals, and can send Telegram notifications when seats become available.
 
-## Özellikler
+## Features
 
-- TCDD e-Bilet sitesini Playwright/Chromium ile açma
-- Sefer aramasından rota, tarih, token, header ve cookie bilgilerini yakalama
-- Belirli tarih için boş koltuk kontrolü
-- İsteğe bağlı saat filtresi: örn. sadece 18:xx seferleri
-- Sadece ekonomi sınıfındaki uygun koltukları bildirme
-- Telegram bot entegrasyonu ile anlık bildirim gönderme
-- Token süresi dolduğunda açık tarayıcı üzerinden tekrar arama bekleme
-- Opsiyonel heartbeat URL ping desteği
+- Opens the TCDD e-ticket website with Playwright/Chromium
+- Captures route, date, token, header, and cookie data from a trip search
+- Checks available seats for a selected date
+- Optional hour filter, such as monitoring only 18:xx departures
+- Reports only economy-class availability
+- Sends instant Telegram notifications when seats are found
+- Waits for a new browser search when the session token expires
+- Optional heartbeat URL ping support
 
-## Teknolojiler
+## Technologies
 
 - C# / .NET 8
 - Microsoft Playwright
 - Microsoft.Extensions.Configuration
 - Telegram Bot API
 
-## Proje Yapısı
+## Project Structure
 
 ```text
 TCDD_Tren_Bileti_Botu/
@@ -39,57 +39,57 @@ TCDD_Tren_Bileti_Botu/
 └── .gitignore
 ```
 
-## Kurulum
+## Installation
 
-1. Repoyu klonlayın:
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/Omer26-26/TCDD_Tren_Bileti_Botu.git
 cd TCDD_Tren_Bileti_Botu
 ```
 
-2. Bağımlılıkları yükleyin:
+2. Restore dependencies:
 
 ```bash
 dotnet restore
 ```
 
-3. Playwright Chromium tarayıcısını kurun:
+3. Install the Playwright Chromium browser:
 
 ```bash
 dotnet build
 pwsh TCDD/bin/Debug/net8.0/playwright.ps1 install chromium
 ```
 
-Windows PowerShell kullanıyorsanız `pwsh` yerine `powershell` komutunu kullanabilirsiniz.
+If you use Windows PowerShell, you can use `powershell` instead of `pwsh`.
 
-4. Örnek ayar dosyasını gerçek ayar dosyasına kopyalayın:
+4. Copy the example settings file:
 
 ```bash
 copy TCDD\appsettings.example.json TCDD\appsettings.json
 ```
 
-macOS/Linux için:
+For macOS/Linux:
 
 ```bash
 cp TCDD/appsettings.example.json TCDD/appsettings.json
 ```
 
-5. `TCDD/appsettings.json` içindeki değerleri kendi bilgilerinizle doldurun.
+5. Fill in your own values in `TCDD/appsettings.json`.
 
-## Yapılandırma
+## Configuration
 
-`appsettings.json` dosyası bilinçli olarak repoya eklenmez. Telegram bot tokenı, chat id, TCDD bearer tokenı ve heartbeat URL gibi hassas bilgiler bu dosyada tutulmalıdır.
+`appsettings.json` is intentionally not committed. Keep sensitive values such as Telegram bot tokens, chat IDs, TCDD bearer tokens, and heartbeat URLs in that local file.
 
 ```json
 {
   "Telegram": {
-    "BotToken": "TELEGRAM_BOT_TOKENINIZ",
-    "ChatId": "TELEGRAM_CHAT_ID"
+    "BotToken": "YOUR_TELEGRAM_BOT_TOKEN",
+    "ChatId": "YOUR_TELEGRAM_CHAT_ID"
   },
   "TCDD": {
-    "BinisIstasyonAdi": "ESKİŞEHİR",
-    "InisIstasyonAdi": "SELÇUKLU YHT (KONYA)",
+    "BinisIstasyonAdi": "ESKISEHIR",
+    "InisIstasyonAdi": "SELCUKLU YHT (KONYA)",
     "Tarihler": ["2026-05-30"],
     "KontrolAraligi": 60,
     "BelirliSaat": false,
@@ -100,23 +100,23 @@ cp TCDD/appsettings.example.json TCDD/appsettings.json
 }
 ```
 
-## Kullanım
+## Usage
 
 ```bash
 dotnet run --project TCDD/TCDDBiletBot.csproj
 ```
 
-Uygulama açıldığında Chromium üzerinde TCDD e-Bilet sitesi açılır. Sitede biniş istasyonu, iniş istasyonu ve tarih seçip sefer araması yapın. Program ilgili API isteğini yakalar, ardından takip edilecek tarihi ve isteğe bağlı saat filtresini konsoldan sorar.
+When the application starts, it opens the TCDD e-ticket site in Chromium. Choose the departure station, arrival station, and date on the website, then run a trip search. The program captures the related API request and asks for the date and optional hour filter from the console.
 
-Bot çalışırken `Ctrl+C` ile güvenli şekilde durdurabilirsiniz.
+Press `Ctrl+C` to stop the bot safely.
 
-## Güvenlik Notları
+## Security Notes
 
-- `appsettings.json` dosyasını commit etmeyin.
-- Telegram bot tokenınızı ve chat id bilginizi paylaşmayın.
-- TCDD bearer tokenı oturum bazlıdır; süresi dolduğunda uygulama yeniden arama yapmanızı ister.
-- Yanlışlıkla token paylaştıysanız Telegram BotFather üzerinden tokenı yenileyin.
+- Do not commit `appsettings.json`.
+- Do not share your Telegram bot token or chat ID.
+- The TCDD bearer token is session-based; when it expires, the app asks you to search again.
+- If you accidentally expose a token, rotate it from Telegram BotFather or the related service immediately.
 
-## Lisans
+## License
 
-Bu proje eğitim ve kişisel kullanım amacıyla hazırlanmıştır.
+This project was built for educational and personal use.
