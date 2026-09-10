@@ -126,62 +126,11 @@ namespace TCDDBiletBot.Services
             var response = await SeferSorgula(req);
             if (response == null) return bulunanKoltuklar;
 
-            var trainLegs = response.TrainLegs;
-            if (trainLegs == null || trainLegs.Count == 0) return bulunanKoltuklar;
-
-            foreach (var leg in trainLegs)
+            bulunanKoltuklar = SeatAvailabilityParser.FindEconomySeats(response, belirliSaat, saat);
+            foreach (var seat in bulunanKoltuklar)
             {
-                var availabilities = leg.TrainAvailabilities;
-                if (availabilities == null) continue;
-
-                foreach (var availability in availabilities)
-                {
-                    var trains = availability.Trains;
-                    if (trains == null || trains.Count == 0) continue;
-
-                    var train = trains[0];
-                    var segments = train.Segments;
-                    if (segments == null || segments.Count == 0) continue;
-
-                    var segment = segments[0];
-                    var departureTime = DateTimeOffset.FromUnixTimeMilliseconds(segment.DepartureTime).ToOffset(TimeSpan.FromHours(3));
-                    var departureStr = departureTime.ToString("HH:mm");
-
-                    if (belirliSaat && !string.IsNullOrEmpty(saat) && !departureStr.StartsWith(saat)) continue;
-
-                    Console.WriteLine($"\n  🚄 Tren | Kalkış: {departureStr}");
-
-                    var fareInfos = train.AvailableFareInfo;
-                    if (fareInfos == null) continue;
-
-                    foreach (var fareInfo in fareInfos)
-                    {
-                        var cabinClasses = fareInfo.CabinClasses;
-                        if (cabinClasses == null) continue;
-
-                        foreach (var cabin in cabinClasses)
-                        {
-                            var className = cabin.CabinClass?.Name ?? "Bilinmeyen";
-                            var seatCount = cabin.AvailabilityCount;
-
-                            if (seatCount > 0)
-                            {
-                                Console.WriteLine($"    ✅ {className}: {seatCount} boş koltuk");
-
-                                if (className.Contains("EKONOMİ", StringComparison.OrdinalIgnoreCase) ||
-                                    className.Contains("EKONOMI", StringComparison.OrdinalIgnoreCase))
-                                {
-                                    bulunanKoltuklar.Add(new BosKoltukBilgisi
-                                    {
-                                        TrenAdi = $"Kalkış {departureStr}",
-                                        BinisTarih = departureTime.ToString("dd.MM.yyyy HH:mm"),
-                                        KoltukNo = $"{className} ({seatCount} koltuk)"
-                                    });
-                                }
-                            }
-                        }
-                    }
-                }
+                Console.WriteLine($"\n  🚄 Tren | {seat.TrenAdi}");
+                Console.WriteLine($"    ✅ {seat.KoltukNo}");
             }
 
             return bulunanKoltuklar;

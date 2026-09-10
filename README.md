@@ -30,12 +30,16 @@ TCDD_Tren_Bileti_Botu/
 │   ├── TCDDService.cs
 │   ├── TelegramService.cs
 │   ├── TCDDRequest.cs
+│   ├── Services/SeatAvailabilityParser.cs
 │   ├── stations.json
 │   ├── appsettings.example.json
 │   ├── TCDDBiletBot.csproj
 │   └── Models/
 │       ├── AppSettings.cs
 │       └── SeferModels.cs
+├── TCDD.Tests/
+│   ├── TCDD.Tests.csproj
+│   └── SeatAvailabilityParserTests.cs
 └── .gitignore
 ```
 
@@ -110,6 +114,18 @@ When the application starts, it opens the TCDD e-ticket site in Chromium. Choose
 
 Press `Ctrl+C` to stop the bot safely.
 
+## Windows Release
+
+Download the `win-x64` ZIP from the GitHub Releases page, extract it, copy `appsettings.example.json` to `appsettings.json`, and start `TCDDBiletBot.exe`. The package includes the .NET runtime; Playwright Chromium still needs to be installed once with the included Playwright script.
+
+## Tests
+
+```bash
+dotnet test TCDD.sln
+```
+
+The unit tests cover economy-class filtering, exact hour matching, invalid filters, and empty API responses without contacting TCDD or Telegram.
+
 ## Security Notes
 
 - Do not commit `appsettings.json`.
@@ -119,4 +135,4 @@ Press `Ctrl+C` to stop the bot safely.
 
 ## License
 
-This project was built for educational and personal use.
+This project is licensed under the [MIT License](LICENSE).

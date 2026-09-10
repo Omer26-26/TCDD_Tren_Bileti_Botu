@@ -11,7 +11,7 @@ class Program
         Console.OutputEncoding = System.Text.Encoding.UTF8;
 
         Console.WriteLine("╔══════════════════════════════════════════╗");
-        Console.WriteLine("║   🚄 TCDD Bilet Botu v2.0               ║");
+        Console.WriteLine("║   🚄 TCDD Bilet Botu v1.0.0             ║");
         Console.WriteLine("║   Boş koltuk takip sistemi               ║");
         Console.WriteLine("╚══════════════════════════════════════════╝");
         Console.WriteLine();
@@ -209,7 +209,7 @@ class Program
             // Kullanıcıya sonuçları görmesi için kısa bir süre ver
             await Task.Delay(2000);
             // === Yakalanan bilgileri doğrula ===
-        if (string.IsNullOrEmpty(capturedToken) || string.IsNullOrEmpty(binisIstasyonAdi) ||
+        if (string.IsNullOrEmpty(capturedUrl) || string.IsNullOrEmpty(capturedToken) || string.IsNullOrEmpty(binisIstasyonAdi) ||
             string.IsNullOrEmpty(inisIstasyonAdi) || string.IsNullOrEmpty(capturedTarih))
         {
             Console.WriteLine("❌ Sefer bilgileri eksik yakalandı. Lütfen tekrar deneyin.");
@@ -274,7 +274,7 @@ class Program
         Console.WriteLine();
 
         // === Servisleri oluştur ===
-        var tcdd = new TCDDService(capturedUrl, capturedToken, capturedHeaders, page);
+        var tcdd = new TCDDService(capturedUrl!, capturedToken, capturedHeaders, page);
         
         TelegramService? telegram = null;
         if (!string.IsNullOrEmpty(settings.Telegram.BotToken) &&

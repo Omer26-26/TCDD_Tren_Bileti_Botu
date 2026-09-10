@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36705.20 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TCDDBiletBot", "TCDD\TCDDBiletBot.csproj", "{18DD9225-6EE0-4966-A2F6-5D75B372AD61}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TCDD.Tests", "TCDD.Tests\TCDD.Tests.csproj", "{E68F9CC2-0578-49CB-BB97-86D9BA21E961}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{18DD9225-6EE0-4966-A2F6-5D75B372AD61}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{18DD9225-6EE0-4966-A2F6-5D75B372AD61}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{18DD9225-6EE0-4966-A2F6-5D75B372AD61}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E68F9CC2-0578-49CB-BB97-86D9BA21E961}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E68F9CC2-0578-49CB-BB97-86D9BA21E961}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E68F9CC2-0578-49CB-BB97-86D9BA21E961}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E68F9CC2-0578-49CB-BB97-86D9BA21E961}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
